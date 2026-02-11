@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>valentine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+    <div class="heart" id="envelope">💌</div>
+
+    <h1 class="headline">Hey there! <span>Diana</span> has a question for you...</h1>
+
+    <div class="question">
+        <h2>Will You Be My Valentine?</h2>
+        <span class="tulip">🌷</span>
+    </div>
+
+    <div class="buttons">
+        <button class="btn_yes" id="yesBtn">Yes 💖</button>
+        <button class="btn_no" id="noBtn">No 😧</button>
+    </div>
+</div>
+<section class="success" id="successScreen" hidden>
+    <div class="success__icon" aria-hidden="true">💖</div>
+
+    <h1 class="success__title">Yay! You said yes!</h1>
+
+    <p class="success__text">
+        This is the start of something beautiful ✨<br>
+        <b id="luckyName">Someone</b> is the luckiest person right now!
+    </p>
+
+    <div class="love-pill" role="status" aria-label="Love level">
+        <span class="love-pill__label">Love level</span>
+        <span class="love-pill__value">∞</span>
+        <span class="love-pill__glow" aria-hidden="true"></span>
+    </div>
+
+    <figure class="quote-card">
+        <div class="quote-card__hearts" aria-hidden="true">💞</div>
+        <blockquote class="quote-card__text">
+            “You are my today and all of my tomorrows.”
+        </blockquote>
+        <figcaption class="quote-card__from">— always 💗</figcaption>
+    </figure>
+
+    <button class="success__btn" id="againBtn">Replay 💌</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

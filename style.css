@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden; /* щоб фонові елементи не давали скрол */
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.wrapper{
+    height: 100vh;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-direction: column;
+    padding: 16px;
+    position: relative;
+}
+
+/* Конверт */
+.heart{
+    font-size: 5rem;
+    animation: floatEnvelope 2.6s ease-in-out infinite;
+    user-select: none;
+}
+
+@keyframes floatEnvelope {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.headline{
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 0 10px;
+}
+
+span{
+    font-family: "Dancing Script", cursive;
+    color: deeppink;
+    background: linear-gradient(120deg, #ff6b9d, purple);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2rem;
+}
+
+/* Питання-бокс */
+.question{
+    position: relative;
+    background-color: #fff;
+    border-radius: 30px;
+    padding: 22px 26px;
+    color: deeppink;
+    text-shadow: 2px 2px 4px rgba(233, 30, 99, 0.2);
+    font-family: "Dancing Script", cursive;
+    font-size: 2.2rem;
+    max-width: 640px;
+    text-align: center;
+    overflow: visible; /* щоб тюльпан міг вилазити */
+}
+
+.question h2{
+    font-weight: 700;
+}
+
+/* Тюльпан в правому нижньому + трохи назовні */
+.tulip{
+    position: absolute;
+    right: -10px;
+    bottom: -16px;
+    font-size: 2.4rem;
+    transform: rotate(-10deg);
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+}
+
+/* Кнопки */
+.buttons{
+    position: relative; /* потрібне для “No над Yes” */
+    width: min(420px, 92vw);
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn_yes{
+    background: linear-gradient(135deg, #ff4081, #f50057);
+    color: #ffffff;
+    padding: 18px 46px;
+    font-size: 1.2rem;
+    border-radius: 40px;
+    border: none;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+
+    /* Пульсація як “биття” */
+    animation: heartbeat 1.05s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes heartbeat{
+    0%   { transform: scale(1); }
+    15%  { transform: scale(1.08); }
+    30%  { transform: scale(1); }
+    45%  { transform: scale(1.12); }
+    60%  { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+/* No “над” Yes спочатку */
+.btn_no{
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #615f60, #a1a0a0);
+    color: #ffffff;
+    padding: 18px 46px;
+    font-size: 1.2rem;
+    border-radius: 40px;
+    border: none;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+
+    /* трішки вище по відчуттю */
+    margin-top: -12px;
+}
+
+/* Фонові летючі емодзі */
+.floaty{
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    user-select: none;
+    animation: floatUp 3.8s linear forwards;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,0.12));
+}
+
+@keyframes floatUp{
+    0%   { transform: translateY(0) scale(0.9); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.25); opacity: 0; }
+}
+/* ===== Success screen (different from original) ===== */
+.success{
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 22px;
+    background: radial-gradient(circle at top, #ffe1ee 0%, #f6b3cf 40%, #f0a3c6 100%);
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.success[hidden]{ display: none; }
+
+.success__icon{
+    width: 92px;
+    height: 92px;
+    display: grid;
+    place-items: center;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    font-size: 3.2rem;
+    margin: 0 auto 14px;
+    animation: popIn 650ms ease-out both;
+}
+
+.success__title{
+    text-align: center;
+    font-family: "Dancing Script", cursive;
+    font-size: 3rem;
+    color: #f0146b;
+    text-shadow: 0 10px 28px rgba(240, 20, 107, 0.25);
+    margin-bottom: 10px;
+    animation: popIn 700ms ease-out 60ms both;
+}
+
+.success__text{
+    text-align: center;
+    max-width: 520px;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: rgba(30, 20, 30, 0.85);
+    margin: 0 auto 18px;
+    animation: popIn 720ms ease-out 120ms both;
+}
+
+/* pill, but different look (glow + split label/value) */
+.love-pill{
+    position: relative;
+    width: min(420px, 92vw);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+    margin: 0 auto 18px;
+    overflow: hidden;
+    animation: popIn 740ms ease-out 180ms both;
+}
+
+.love-pill__label{
+    font-weight: 700;
+    color: rgba(240, 20, 107, 0.9);
+}
+
+.love-pill__value{
+    font-weight: 800;
+    color: rgba(30, 20, 30, 0.9);
+}
+
+.love-pill__glow{
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(circle, rgba(255,64,129,0.35), transparent 60%);
+    animation: glowMove 2.4s ease-in-out infinite;
+}
+
+@keyframes glowMove{
+    0%,100%{ transform: translateX(-18px); opacity: .85; }
+    50%{ transform: translateX(18px); opacity: 1; }
+}
+
+/* quote card */
+.quote-card{
+    width: min(560px, 92vw);
+    background: rgba(255,255,255,0.78);
+    border-radius: 24px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 16px 44px rgba(0,0,0,0.14);
+    border: 1px solid rgba(255,255,255,0.8);
+    text-align: center;
+    animation: popIn 760ms ease-out 240ms both;
+}
+
+.quote-card__hearts{
+    font-size: 1.7rem;
+    margin-bottom: 6px;
+    animation: floatMini 1.6s ease-in-out infinite;
+}
+
+.quote-card__text{
+    font-family: "Dancing Script", cursive;
+    font-size: 1.7rem;
+    color: rgba(80, 20, 60, 0.9);
+    margin: 0 0 8px;
+}
+
+.quote-card__from{
+    font-size: 0.95rem;
+    color: rgba(80, 20, 60, 0.6);
+}
+
+.success__btn{
+    margin-top: 16px;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 22px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #ff4a92, #f0146b);
+    box-shadow: 0 14px 34px rgba(240, 20, 107, 0.28);
+    cursor: pointer;
+    animation: popIn 780ms ease-out 300ms both;
+}
+
+@keyframes popIn{
+    from { transform: translateY(12px) scale(0.96); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes floatMini{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-6px); }
+}
